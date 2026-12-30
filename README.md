@@ -100,3 +100,4 @@ See `DEPLOYMENT.md` for PythonAnywhere.
 ## Moving from the online-shop version
 
 Run `python manage.py migrate` after backing up the database. Sales, receipts, purchases, expenses, stock and customers are kept. Delivery stages become "Recorded", and cash on delivery or at store becomes "Cash". **Removed for good:** testimonials, contact messages, product photos and descriptions, customer logins and saved addresses (each customer keeps their main address), and online-shop settings. Purchases made before the upgrade show as unpaid, because payments to suppliers were not recorded before; enter them on each purchase, dated when you paid.
+"# alhalimaguwa" 
