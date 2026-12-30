@@ -20,7 +20,7 @@ def _setup_steps(user):
     business = BusinessSettings.load()
     settings_url = reverse("dashboard:settings")
     steps = [
-        ("Set your business name and address", business.name != "Bakery Ingredients Supply" and business.address, settings_url),
+        ("Set your business name and address", business.name != "Alh. MOHD ALI ENTERPRISES" and business.address, settings_url),
         ("Add your phone number", business.phone, settings_url),
         ("Add your bank account for invoices", business.bank_ready, settings_url),
         ("Add your first item", Product.objects.exists(), reverse("dashboard:product_add")),

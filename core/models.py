@@ -18,7 +18,7 @@ class TimeStampedModel(models.Model):
 class BusinessSettings(models.Model):
     """One row holding everything the owner can change about the business."""
 
-    name = models.CharField("business name", max_length=120, default="Bakery Ingredients Supply")
+    name = models.CharField("business name", max_length=120, default="Alh. MOHD ALI ENTERPRISES")
     tagline = models.CharField(max_length=160, blank=True, default="Wholesale and retail bakery ingredients")
     logo = models.ImageField(upload_to=public_image_path, blank=True, validators=[validate_image])
 
@@ -27,7 +27,7 @@ class BusinessSettings(models.Model):
         "WhatsApp number", max_length=30, blank=True, help_text="For example 08012345678 or +2348012345678."
     )
     email = models.EmailField(blank=True)
-    address = models.TextField(blank=True)
+    address = models.TextField(blank=True, default="Minna, Niger State")
     currency_symbol = models.CharField(max_length=5, default="₦")
     tax_enabled = models.BooleanField("charge tax on sales", default=False)
     tax_name = models.CharField(max_length=20, default="VAT")

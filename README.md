@@ -1,4 +1,4 @@
-# Bakery ingredients bookkeeping
+# Alh. MOHD ALI ENTERPRISES, Minna: bookkeeping
 
 A Django bookkeeping system for a bakery ingredients dealer: sales, invoices and receipts, purchases and supplier balances, expenses, cash book, stock, customer statements, staff permissions, audit trail and reports.
 
