@@ -1,0 +1,6 @@
+{% extends "dashboard/base.html" %}
+{% block heading_title %}Settings{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Settings</h1><p>Business details appear on invoices, receipts and statements.</p></div></div>
+<form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}{% include "includes/form_errors.html" %}{% for title, fields in form.sections %}<section class="panel form-narrow"><h2>{{ title }}</h2>{% if title == "Opening balances" %}<p class="muted">The cash book starts from these figures and adds every record after them.</p>{% endif %}{% for item in fields %}{% field item %}{% endfor %}</section>{% endfor %}<p class="save-bar"><button class="btn btn-primary btn-lg">Save settings</button></p></form>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "dashboard/base.html" %}
+{% block heading_title %}Items & prices{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Items &amp; prices</h1><p>Your price list, with stock for each pack size.</p></div><a class="btn btn-primary" href="{% url 'dashboard:product_add' %}">Add item</a></div>
+<form class="filter-bar" data-tidy><input class="form-control" type="search" name="q" value="{{ search }}" placeholder="Name, brand or stock code" aria-label="Search items"><select class="form-select" name="category" aria-label="Category"><option value="">All categories</option>{% for c in categories %}<option value="{{ c.pk }}"{% if category == c.pk|stringformat:"s" %} selected{% endif %}>{{ c.name }}</option>{% endfor %}</select><select class="form-select" name="state" aria-label="In use or not"><option value="">All items</option><option value="active"{% if state == "active" %} selected{% endif %}>In use</option><option value="hidden"{% if state == "hidden" %} selected{% endif %}>Not in use</option></select><button class="btn btn-primary">Filter</button></form>
+<section class="panel">{% if page.object_list %}<table class="table stack"><thead><tr><th>Item</th><th>Category</th><th>Pack sizes, price and stock</th><th>Status</th><th></th></tr></thead><tbody>
+{% for product in page %}<tr><td class="lead-cell"><a href="{% url 'dashboard:product_edit' product.pk %}">{{ product.name }}</a>{% if product.brand %}<br><span class="muted">{{ product.brand.name }}</span>{% endif %}</td><td data-label="Category">{{ product.category.name }}</td>
+<td data-label="Packs"><span class="pack-list">{% for v in product.sorted_variants %}<span{% if v.is_low and v.is_active %} class="low"{% endif %}>{{ v.pack_label }}: {{ v.retail_price|money }}, {{ v.stock }} in stock{% if not v.is_active %} (not in use){% endif %}</span>{% endfor %}</span></td>
+<td data-label="Status">{% if product.is_active %}<span class="tag tag-green">In use</span>{% else %}<span class="tag">Not in use</span>{% endif %}</td>
+<td class="row-actions"><a class="btn btn-line btn-sm" href="{% url 'dashboard:product_edit' product.pk %}">Edit</a><form method="post" action="{% url 'dashboard:product_toggle' product.pk %}">{% csrf_token %}<button class="btn btn-line btn-sm">{% if product.is_active %}Stop using{% else %}Use again{% endif %}</button></form></td></tr>{% endfor %}
+</tbody></table>{% paginate page %}{% else %}<p class="empty">No items found.</p>{% endif %}</section>
+{% endblock %}

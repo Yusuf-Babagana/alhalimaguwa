@@ -1,0 +1,3 @@
+{% extends "dashboard/base.html" %}
+{% block heading_title %}{{ title }}{% endblock %}
+{% block content %}<h1>{{ title }}</h1><form method="post" class="panel form-narrow">{% csrf_token %}{% include "includes/form_errors.html" %}{% for item in form %}{% field item %}{% endfor %}<button class="btn btn-primary">Save</button> <a class="btn btn-line" href="{{ back }}">Back</a></form>{% endblock %}

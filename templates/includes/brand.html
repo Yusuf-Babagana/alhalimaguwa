@@ -1,0 +1,1 @@
+{% load static %}{% if business.logo %}<img src="{{ business.logo.url }}" alt="" class="brand-logo">{% else %}<img src="{% static 'img/mark.svg' %}" alt="" class="brand-logo" width="34" height="34">{% endif %}<span>{{ business.name }}</span>

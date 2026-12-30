@@ -1,0 +1,5 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en"><head>{% include "includes/head.html" %}<title>{% block title %}{% endblock %}</title></head>
+<body><div class="paper-bar"><button type="button" class="btn btn-primary" data-print><i class="bi bi-printer" aria-hidden="true"></i> Print</button>{% block bar %}{% endblock %}<a class="btn btn-line" href="{% url 'dashboard:order_detail' order.reference %}">Back to sale</a></div>
+<article class="paper"><header><div>{% if business.logo %}<img src="{{ business.logo.url }}" alt="" class="paper-logo">{% endif %}<p class="paper-name">{{ business.name }}</p><p class="muted">{{ business.address|linebreaksbr }}{% if business.phone %}<br>{{ business.phone }}{% endif %}{% if business.email %}<br>{{ business.email }}{% endif %}</p></div><div class="text-end">{% block facts %}{% endblock %}</div></header>{% block paper %}{% endblock %}</article>
+<script src="{% static 'js/app.js' %}"></script></body></html>

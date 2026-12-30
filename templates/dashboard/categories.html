@@ -1,0 +1,7 @@
+{% extends "dashboard/base.html" %}
+{% block heading_title %}{% if kind == "category" %}Categories{% else %}Brands{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% if kind == "category" %}Categories{% else %}Brands{% endif %}</h1>{% if kind == "category" %}<a class="btn btn-primary" href="{% url 'dashboard:category_add' %}">Add category</a>{% else %}<a class="btn btn-primary" href="{% url 'dashboard:brand_add' %}">Add brand</a>{% endif %}</div>
+<section class="panel">{% if items %}<ul class="plain-list">{% for item in items %}<li><span><b>{{ item.name }}</b>{% if not item.is_active %} <span class="tag">Not in use</span>{% endif %}<br><small class="muted">{{ item.total }} item{{ item.total|pluralize }}</small></span>
+<span class="actions"><a class="btn btn-line btn-sm" href="{% if kind == 'category' %}{% url 'dashboard:category_edit' item.pk %}{% else %}{% url 'dashboard:brand_edit' item.pk %}{% endif %}">Edit</a>{% if not item.total %}<form method="post" action="{% url 'dashboard:group_delete' kind item.pk %}" data-confirm="Delete {{ item.name }}?">{% csrf_token %}<button class="btn btn-line btn-sm">Delete</button></form>{% endif %}</span></li>{% endfor %}</ul>{% else %}<p class="empty">Nothing here yet.</p>{% endif %}</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% if field.is_hidden %}{{ field }}{% elif kind == "checkbox" and not field.field.choices %}
+<div class="form-check field{% if field.errors %} has-error{% endif %}">
+  {{ field }} <label class="form-check-label" for="{{ field.id_for_label }}">{{ label }}</label>
+  {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+  {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+</div>
+{% elif kind == "radio" %}
+<fieldset class="field{% if field.errors %} has-error{% endif %}">
+  <legend class="form-label">{{ label }}</legend>
+  <div class="choices">{% for option in field %}<label class="choice">{{ option.tag }}<span>{{ option.choice_label }}</span></label>{% endfor %}</div>
+  {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+  {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+</fieldset>
+{% else %}
+<div class="field{% if field.errors %} has-error{% endif %}">
+  <label class="form-label{% if hide_label %} visually-hidden{% endif %}" for="{{ field.id_for_label }}">{{ label }}{% if not field.field.required and not field.field.conditional and not hide_label %} <span class="optional">(optional)</span>{% endif %}</label>
+  {{ field }}
+  {% if field.help_text %}<div class="form-text">{{ field.help_text|safe }}</div>{% endif %}
+  {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+</div>
+{% endif %}

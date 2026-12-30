@@ -1,0 +1,7 @@
+{% extends "dashboard/base.html" %}
+{% block heading_title %}Audit trail{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Audit trail</h1><p>Who did what, and when. Entries cannot be edited.</p></div></div>
+<form class="filter-bar" data-tidy><select class="form-select" name="user" aria-label="Person"><option value="">Everyone</option>{% for p in people %}<option value="{{ p.pk }}"{% if person == p.pk|stringformat:"s" %} selected{% endif %}>{{ p }}</option>{% endfor %}</select><select class="form-select" name="action" aria-label="Type"><option value="">Everything</option>{% for a in actions %}<option value="{{ a }}"{% if a == action %} selected{% endif %}>{{ a|capfirst }}</option>{% endfor %}</select><button class="btn btn-primary">Filter</button></form>
+<section class="panel">{% if page.object_list %}<table class="table stack"><thead><tr><th>What</th><th>Who</th><th>When</th><th>IP address</th></tr></thead><tbody>{% for l in page %}<tr><td class="lead-cell">{{ l.description }}</td><td data-label="Who">{{ l.user|default:"System" }}</td><td data-label="When">{{ l.created_at }}</td><td data-label="IP address">{{ l.ip_address|default:"" }}</td></tr>{% endfor %}</tbody></table>{% paginate page %}{% else %}<p class="empty">Nothing recorded yet.</p>{% endif %}</section>
+{% endblock %}

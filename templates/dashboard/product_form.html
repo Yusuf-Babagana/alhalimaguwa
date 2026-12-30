@@ -1,0 +1,19 @@
+{% extends "dashboard/base.html" %}
+{% block heading_title %}{% if product %}{{ product.name }}{% else %}Add item{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% if product %}{{ product.name }}{% else %}Add an item{% endif %}</h1>{% if product %}<form method="post" action="{% url 'dashboard:product_delete' product.pk %}" data-confirm="Delete {{ product.name }}? If it has past records it will be marked not in use instead.">{% csrf_token %}<button class="btn btn-line">Delete</button></form>{% endif %}</div>
+<form method="post" id="product-form" novalidate>{% csrf_token %}{% include "includes/form_errors.html" %}
+<section class="panel"><h2>Details</h2>
+  {% field form.name %}<div class="two">{% field form.category %}{% field form.brand %}</div>{% field form.is_active %}</section>
+<section class="panel"><h2>Pack sizes and prices</h2><p class="muted">Each size has its own prices and its own stock.</p>
+  {{ packs.management_form }}{% for error in packs.non_form_errors %}<div class="field-error mb-2">{{ error }}</div>{% endfor %}
+  <div data-packs>{% for form in packs %}{% include "dashboard/_pack_fields.html" %}{% endfor %}</div>
+  <template data-pack-template>{% include "dashboard/_pack_fields.html" with form=packs.empty_form %}</template>
+  <button type="button" class="btn btn-line" data-add-pack><i class="bi bi-plus-lg" aria-hidden="true"></i> Add another pack size</button></section>
+<p class="save-bar"><button class="btn btn-primary btn-lg">Save item</button> <a class="btn btn-line btn-lg" href="{% url 'dashboard:products' %}">Back</a></p></form>
+{% if product %}
+<section class="panel" id="bulk"><h2>Bulk discounts</h2><p class="muted">Give a percentage off when a customer buys a set number of packs.</p>
+{% if bulk %}<ul class="plain-list">{% for tier in bulk %}<li><span>{{ tier.variant.pack_label }}: <b>{{ tier.percent|trimmed }}% off</b> from {{ tier.min_quantity }} packs, {{ tier.get_applies_to_display|lower }}</span><form method="post" action="{% url 'dashboard:bulk_delete' tier.pk %}">{% csrf_token %}<button class="btn-text">Remove</button></form></li>{% endfor %}</ul>{% endif %}
+<form method="post" action="{% url 'dashboard:bulk_add' product.pk %}" class="inline-form">{% csrf_token %}{% field bulk_form.variant %}{% field bulk_form.min_quantity %}{% field bulk_form.percent %}{% field bulk_form.applies_to %}<button class="btn btn-primary">Add discount</button></form></section>
+{% if history %}<section class="panel"><h2>Price history</h2><table class="table stack"><thead><tr><th>When</th><th>Price</th><th class="num">From</th><th class="num">To</th><th>By</th><th>Reason</th></tr></thead><tbody>{% for row in history %}<tr><td class="lead-cell">{{ row.created_at }}</td><td data-label="Price">{{ row.variant.pack_label }}, {{ row.field|lower }}</td><td class="num" data-label="From">{% if row.old_value is not None %}{{ row.old_value|money }}{% else %}None{% endif %}</td><td class="num" data-label="To">{% if row.new_value is not None %}{{ row.new_value|money }}{% else %}None{% endif %}</td><td data-label="By">{{ row.user|default:"" }}</td><td data-label="Reason">{{ row.reason }}{% if row.order %} ({{ row.order }}){% endif %}</td></tr>{% endfor %}</tbody></table></section>{% endif %}
+{% endif %}{% endblock %}

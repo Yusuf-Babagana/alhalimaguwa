@@ -1,0 +1,14 @@
+<div class="pack-form" data-pack-form>
+  {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+  <div class="pack-form-head"><b>{% if form.instance.pk %}{{ form.instance.pack_label }}{% else %}New pack size{% endif %}</b>
+    {% if form.instance.pk %}<span class="muted">{{ form.instance.stock }} in stock{% if user|may:"manage_inventory" %}, <a href="{% url 'dashboard:stock_adjust' form.instance.pk %}">adjust</a>{% endif %}</span>{% endif %}
+    <label class="remove-pack">{{ form.DELETE }} Remove</label></div>
+  {% include "includes/form_errors.html" %}
+  <div class="pack-grid">
+    {% field form.size "Size or count" %}{% field form.unit %}{% field form.retail_price %}{% field form.wholesale_price %}{% field form.min_wholesale_qty "Wholesale from (packs)" %}
+    {% if form.purchase_price %}{% field form.purchase_price "Purchase price (cost)" %}{% endif %}{% if form.opening_stock %}{% field form.opening_stock %}{% endif %}{% field form.low_stock_level %}
+  </div>
+  <details{% if form.instance.promo_price or form.promo_end.errors or form.sku.errors %} open{% endif %}><summary>Special offer, stock code and more</summary>
+    <div class="pack-grid">{% field form.promo_price %}{% field form.promo_start %}{% field form.promo_end %}{% field form.sku %}{% field form.pack_note %}</div>
+    {% field form.is_active %}</details>
+</div>

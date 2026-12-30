@@ -1,0 +1,5 @@
+{% extends "invoicing/paper.html" %}
+{% block title %}Invoice {{ invoice.number }}{% endblock %}
+{% block bar %}<a class="btn btn-line" href="{% url 'invoicing:pdf' order.reference %}"><i class="bi bi-download" aria-hidden="true"></i> Download PDF</a>{% endblock %}
+{% block facts %}<h1>Invoice</h1><p><b>{{ invoice.number }}</b><br>Date: {{ invoice.date }}<br>Sale: {{ order.reference }}<br>Payment status: {% if order.status == "cancelled" %}Void{% else %}{{ order.get_payment_status_display }}{% endif %}</p>{% endblock %}
+{% block paper %}{% include "invoicing/_people.html" %}{% include "invoicing/_lines.html" %}{% if order.balance > 0 and business.bank_ready %}<h2>Pay to</h2><p>{{ business.bank_name }}<br>{{ business.bank_account_name }}<br>{{ business.bank_account_number }}</p>{% endif %}<p class="muted">{{ business.invoice_note }}</p>{% endblock %}

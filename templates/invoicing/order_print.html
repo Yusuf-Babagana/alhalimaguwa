@@ -1,0 +1,4 @@
+{% extends "invoicing/paper.html" %}
+{% block title %}Sale {{ order.reference }}{% endblock %}
+{% block facts %}<h1>{% if order.is_pending %}Draft / quotation{% else %}Sale{% endif %}</h1><p><b>{{ order.reference }}</b><br>{{ order.sale_date|default:order.created_at|date:"j M Y" }}<br>Status: {{ order.get_status_display }}</p>{% endblock %}
+{% block paper %}{% include "invoicing/_people.html" %}{% include "invoicing/_lines.html" %}{% if order.notes %}<p><b>Notes:</b> {{ order.notes }}</p>{% endif %}{% endblock %}

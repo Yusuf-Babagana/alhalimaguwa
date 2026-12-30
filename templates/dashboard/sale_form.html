@@ -1,0 +1,11 @@
+{% extends "dashboard/base.html" %}
+{% block heading_title %}Record sale{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Record a sale</h1><p>Saving takes the items out of stock and creates the invoice.</p></div></div>
+<form method="post" data-once novalidate>{% csrf_token %}{{ form.token }}{% include "includes/form_errors.html" %}
+<section class="panel"><h2>Customer and date</h2><div class="two">{% field form.customer %}{% field form.date %}</div><div class="two">{% field form.contact_name "Name" %}{% field form.contact_phone "Phone" %}</div></section>
+{% include "dashboard/_line_picker.html" with mode="sale" %}
+<section class="panel"><h2>Charges and payment</h2><div class="two">{% field form.delivery_fee %}{% if may_override %}{% field form.discount "Discount on the whole sale" %}{% else %}<input type="hidden" name="discount" value="0">{% endif %}</div>
+{% if may_override %}{% field form.reason %}{% endif %}<div class="two">{% field form.payment_method %}{% field form.amount_received %}</div>{% field form.notes %}{% field form.save_as_draft %}</section>
+<p class="save-bar"><button class="btn btn-primary btn-lg">Save sale</button> <a class="btn btn-line btn-lg" href="{% url 'dashboard:orders' %}">Cancel</a></p></form>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "dashboard/base.html" %}
+{% block heading_title %}Suppliers{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Suppliers</h1><p>Who you buy from, and what you owe them.</p></div>{% if user|may:"manage_inventory" %}<a class="btn btn-primary" href="{% url 'dashboard:supplier_add' %}">Add supplier</a>{% endif %}</div>
+<section class="panel">{% if page.object_list %}<table class="table stack"><thead><tr><th>Supplier</th><th>Contact</th><th class="num">You owe</th><th></th></tr></thead><tbody>{% for s in page %}<tr><td class="lead-cell"><b>{{ s.name }}</b>{% if not s.is_active %} <span class="tag">Not in use</span>{% endif %}</td><td data-label="Contact">{{ s.contact_person }} {{ s.phone }}</td><td class="num" data-label="You owe">{{ s.owed|money }}</td><td class="row-actions"><a class="btn btn-line btn-sm" href="{% url 'dashboard:supplier_statement' s.pk %}">Statement</a>{% if s.phone %} <a class="btn btn-line btn-sm" href="{{ s.phone|wa }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}{% if user|may:"manage_inventory" %} <a class="btn btn-line btn-sm" href="{% url 'dashboard:supplier_edit' s.pk %}">Edit</a>{% endif %}</td></tr>{% endfor %}</tbody></table>{% paginate page %}{% else %}<p class="empty">Add the companies you buy from.</p>{% endif %}</section>
+{% endblock %}

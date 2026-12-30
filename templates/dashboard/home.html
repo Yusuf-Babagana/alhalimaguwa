@@ -1,0 +1,30 @@
+{% extends "dashboard/base.html" %}
+{% block heading_title %}Overview{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Overview</h1><p>{{ today|date:"l, j F Y" }}</p></div>
+  <div class="actions">{% if user|may:"view_finance" %}<a class="btn btn-line" href="{% url 'reports:cash_book' %}">Cash book</a>{% endif %}{% if user|may:"manage_orders" %}<a class="btn btn-primary" href="{% url 'dashboard:sale_add' %}">Record a sale</a>{% endif %}</div></div>
+{% if steps %}<section class="panel setup highlight"><h2>Finish setting up</h2><ul>{% for text, done, url in steps %}<li class="{% if done %}done{% endif %}"><i class="bi {% if done %}bi-check-circle-fill{% else %}bi-circle{% endif %}" aria-hidden="true"></i>{% if done %}{{ text }} <span class="visually-hidden">(done)</span>{% else %}<a href="{{ url }}">{{ text }}</a>{% endif %}</li>{% endfor %}</ul></section>{% endif %}
+{% if user|may:"view_finance" %}
+<dl class="figures">
+  <div class="strong"><dt>Cash and bank balance</dt><dd>{{ balance|money }}<small>Cash {{ cash_balance|money }} · Bank {{ bank_balance|money }}</small></dd></div>
+  <div><dt>Money in this month</dt><dd class="plus">{{ money_in|money }}</dd></div>
+  <div><dt>Money out this month</dt><dd class="minus">{{ money_out|money }}</dd></div>
+  <div><dt>Sales this month</dt><dd><a href="{% url 'reports:sales' %}?period=month">{{ sales_month|money }}</a><small>Today {{ sales_today|money }}</small></dd></div>
+</dl>
+<dl class="figures">
+  <div><dt>Receivables (customers owe you)</dt><dd><a href="{% url 'reports:outstanding' %}">{{ receivables|money }}</a></dd></div>
+  <div><dt>Payables (you owe suppliers)</dt><dd><a href="{% url 'reports:payables' %}">{{ payables|money }}</a></dd></div>
+  <div><dt>Stock on hand, at cost</dt><dd><a href="{% url 'reports:stock' %}">{{ stock_value|money }}</a></dd></div>
+</dl>
+<div class="charts">
+  <section class="panel"><h2>Money in and out, last 6 months</h2><div class="chart"><canvas data-chart="chart-flow" data-type="columns" role="img" aria-label="Column chart of money in and money out for each of the last six months"></canvas></div>{{ chart_flow|json_script:"chart-flow" }}</section>
+  <section class="panel"><h2>Sales, last 30 days</h2><div class="chart"><canvas data-chart="chart-days" data-type="line" role="img" aria-label="Line chart of daily sales for the last 30 days"></canvas></div>{{ chart_days|json_script:"chart-days" }}</section>
+</div>{% endif %}
+<div class="charts">
+{% if user|may:"view_orders" %}<section class="panel"><div class="panel-head"><h2>Latest sales</h2><a href="{% url 'dashboard:orders' %}">Sales book</a></div>
+{% if drafts %}<p><a href="{% url 'dashboard:orders' %}?status=pending">{{ drafts }} draft{{ drafts|pluralize }} not yet recorded</a></p>{% endif %}
+{% if recent %}<ul class="plain-list">{% for order in recent %}<li><span><a href="{% url 'dashboard:order_detail' order.reference %}"><b>{{ order.contact_name }}</b></a><br><small class="muted">{{ order.reference }} · {{ order.sale_date|default:order.created_at|date:"j M Y" }}</small></span><span class="text-end">{{ order.total|money }}<br>{% if order.status == "confirmed" %}{% badge order.payment_status order.get_payment_status_display %}{% else %}{% badge order.status order.get_status_display %}{% endif %}</span></li>{% endfor %}</ul>{% else %}<p class="empty">No sales recorded yet.</p>{% endif %}</section>{% endif %}
+{% if user|may:"view_inventory" %}<section class="panel"><div class="panel-head"><h2>Low on stock</h2>{% if low_stock %}<a href="{% url 'dashboard:stock' %}?level=low">All {{ low_total }}</a>{% endif %}</div>
+{% if low_stock %}<ul class="plain-list">{% for pack in low_stock %}<li><span>{{ pack.product.name }}<br><small class="muted">{{ pack.pack_label }}</small></span><span class="text-end"><b>{{ pack.stock }} left</b><br><small class="muted">alert at {{ pack.low_stock_level }}</small></span></li>{% endfor %}</ul>{% else %}<p class="empty">Every pack is above its alert level.</p>{% endif %}</section>{% endif %}
+</div>
+{% endblock %}

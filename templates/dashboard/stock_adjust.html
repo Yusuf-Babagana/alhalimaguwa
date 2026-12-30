@@ -1,0 +1,5 @@
+{% extends "dashboard/base.html" %}
+{% block heading_title %}Adjust stock{% endblock %}
+{% block content %}<h1>Adjust stock</h1><p><b>{{ variant }}</b>: {{ variant.stock }} in stock now.</p>
+<form method="post" class="panel form-narrow" data-once>{% csrf_token %}{% for item in form %}{% field item %}{% endfor %}<button class="btn btn-primary">Save adjustment</button> <a class="btn btn-line" href="{% url 'dashboard:stock' %}">Back</a></form>
+<section class="panel"><h2>Recent movements</h2>{% include "dashboard/_movements.html" with moves=movements %}</section>{% endblock %}

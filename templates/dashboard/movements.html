@@ -1,0 +1,4 @@
+{% extends "dashboard/base.html" %}
+{% block heading_title %}Stock movements{% endblock %}
+{% block content %}<h1>Stock movements</h1><form class="filter-bar" data-tidy><input class="form-control" type="search" name="q" value="{{ search }}" placeholder="Product, stock code or order" aria-label="Search"><select class="form-select" name="kind" aria-label="Reason"><option value="">All reasons</option>{% for v, l in kinds %}<option value="{{ v }}"{% if v == kind %} selected{% endif %}>{{ l }}</option>{% endfor %}</select><label>From <input class="form-control" type="date" name="from" value="{{ start|date:'Y-m-d' }}"></label><label>To <input class="form-control" type="date" name="to" value="{{ end|date:'Y-m-d' }}"></label><button class="btn btn-primary">Filter</button></form>
+<section class="panel">{% include "dashboard/_movements.html" with moves=page.object_list %}{% paginate page %}</section>{% endblock %}

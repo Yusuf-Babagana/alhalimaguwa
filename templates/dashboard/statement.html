@@ -1,0 +1,11 @@
+{% extends "dashboard/base.html" %}
+{% block heading_title %}Statement: {{ party }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="print-only"><b>{{ business.name }}</b>{% if business.address %}<br>{{ business.address }}{% endif %}{% if business.phone %}<br>{{ business.phone }}{% endif %}</p><h1>Statement of account</h1><p><b>{{ party }}</b>{% for line in party_lines %}{% if line %} · {{ line }}{% endif %}{% endfor %}<br>{{ start }} to {{ end }}</p></div>
+<div class="actions no-print"><a class="btn btn-line" href="{{ back }}">Back</a><button type="button" class="btn btn-primary" data-print><i class="bi bi-printer" aria-hidden="true"></i> Print</button></div></div>
+<form class="filter-bar" data-tidy><label>From <input class="form-control" type="date" name="from" value="{{ start|date:'Y-m-d' }}"></label><label>To <input class="form-control" type="date" name="to" value="{{ end|date:'Y-m-d' }}"></label><button class="btn btn-primary">Show</button></form>
+<section class="panel"><table class="table stack"><thead><tr><th>Date</th><th>Details</th><th>Reference</th><th class="num">{{ charge_label }}</th><th class="num">{{ paid_label }}</th><th class="num">Balance</th></tr></thead><tbody>
+<tr class="balance-row"><td colspan="5">Balance brought forward</td><td class="num" data-label="Balance">{{ statement.opening|money2 }}</td></tr>
+{% for r in statement.rows %}<tr><td class="lead-cell">{{ r.date }}</td><td data-label="Details">{{ r.description }}</td><td data-label="Reference">{{ r.reference }}</td><td class="num" data-label="{{ charge_label }}">{% if r.charge %}{{ r.charge|money2 }}{% endif %}</td><td class="num" data-label="{{ paid_label }}">{% if r.paid %}{{ r.paid|money2 }}{% endif %}</td><td class="num" data-label="Balance">{{ r.balance|money2 }}</td></tr>{% endfor %}
+</tbody><tfoot><tr><td colspan="3">{{ closing_label }}</td><td class="num" data-label="{{ charge_label }}">{{ statement.charged|money2 }}</td><td class="num" data-label="{{ paid_label }}">{{ statement.settled|money2 }}</td><td class="num" data-label="Balance">{{ statement.closing|money2 }}</td></tr></tfoot></table></section>
+{% endblock %}

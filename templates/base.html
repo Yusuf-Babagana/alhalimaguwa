@@ -1,0 +1,33 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% include "includes/head.html" %}
+  <title>{% block title %}{{ business.name }}{% endblock %}</title>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip" href="#main">Skip to content</a>
+{% block page %}
+<div class="auth">
+  <aside class="auth-brand">
+    <div class="brand">{% include "includes/brand.html" %}</div>
+    <div class="pitch">
+      <h2>Clear records for every naira.</h2>
+      <p>Bookkeeping for sales, purchases, stock and cash.</p>
+      <ul>
+        <li><i class="bi bi-journal-check" aria-hidden="true"></i>Sales, invoices and receipts</li>
+        <li><i class="bi bi-wallet2" aria-hidden="true"></i>Cash book, expenses and balances</li>
+        <li><i class="bi bi-boxes" aria-hidden="true"></i>Purchases and stock on hand</li>
+        <li><i class="bi bi-bar-chart" aria-hidden="true"></i>Profit and loss reports</li>
+      </ul>
+    </div>
+    <p class="small mb-0">For authorised staff only.</p>
+  </aside>
+  <main class="auth-form" id="main"><div>{% include "includes/messages.html" %}{% block content %}{% endblock %}</div></main>
+</div>
+{% endblock %}
+{% include "includes/confirm.html" %}
+<script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'js/app.js' %}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

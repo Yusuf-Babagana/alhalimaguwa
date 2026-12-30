@@ -1,0 +1,10 @@
+{% extends "dashboard/base.html" %}
+{% block heading_title %}Record purchase{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Record a purchase</h1><p>Items listed here are added to stock, and the average cost of each pack is updated.</p></div></div>
+{% if not has_suppliers %}<div class="notice mb-3"><span>Add a supplier first. <a href="{% url 'dashboard:supplier_add' %}">Add supplier</a></span></div>{% endif %}
+<form method="post" data-once novalidate>{% csrf_token %}{% include "includes/form_errors.html" %}<section class="panel"><div class="two">{% field form.supplier %}{% field form.date %}</div><div class="two">{% field form.supplier_invoice %}{% field form.note %}</div></section>
+{% include "dashboard/_line_picker.html" with mode="purchase" %}
+{% if form.amount_paid_now %}<section class="panel"><h2>Payment</h2><div class="two">{% field form.amount_paid_now %}{% field form.method %}</div></section>{% endif %}
+<p class="save-bar"><button class="btn btn-primary btn-lg">Save purchase</button> <a class="btn btn-line btn-lg" href="{% url 'dashboard:purchases' %}">Cancel</a></p></form>
+{% endblock %}
