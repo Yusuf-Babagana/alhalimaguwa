@@ -1,8 +1,10 @@
 {% extends "dashboard/base.html" %}
 {% block heading_title %}Dashboard{% endblock %}
 {% block content %}
+<div class="welcome">{% include "includes/ingredients.html" %}
 <div class="page-head"><div><h1>Welcome, {{ user.display_name }}</h1><p>Here is how {{ business.name }} stands on {{ today|date:"l, j F Y" }}.</p></div>
   <div class="actions">{% if user|may:"view_finance" %}<a class="btn btn-line" href="{% url 'reports:cash_book' %}"><i class="bi bi-journal-text" aria-hidden="true"></i>Cash book</a>{% endif %}{% if user|may:"manage_orders" %}<a class="btn btn-primary" href="{% url 'dashboard:sale_add' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i>Record a sale</a>{% endif %}</div></div>
+</div>
 {% if steps %}<section class="panel setup highlight"><h2>Finish setting up</h2><ul>{% for text, done, url in steps %}<li class="{% if done %}done{% endif %}"><i class="bi {% if done %}bi-check-circle-fill{% else %}bi-circle{% endif %}" aria-hidden="true"></i>{% if done %}{{ text }} <span class="visually-hidden">(done)</span>{% else %}<a href="{{ url }}">{{ text }}</a>{% endif %}</li>{% endfor %}</ul></section>{% endif %}
 {% if user|may:"view_finance" %}<section class="cash-strip" aria-label="Money position">
   <div class="main"><small>Cash and bank balance</small><strong>{{ balance|money }}</strong></div>

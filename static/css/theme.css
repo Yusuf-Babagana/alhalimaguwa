@@ -262,3 +262,43 @@ p.empty::before { content: "\f42d"; font-family: "bootstrap-icons"; display: blo
   tr, .sums { break-inside: avoid; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* Ingredient animation: decoration behind the login panel and the dashboard welcome. */
+.auth-brand, .welcome { position: relative; overflow: hidden; isolation: isolate; }
+.ingredients { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.ing { position: absolute; width: var(--size, 56px); height: var(--size, 56px); opacity: var(--fade, .9); filter: drop-shadow(0 8px 10px rgba(0,0,0,.25)); animation: ing-float var(--time, 8s) ease-in-out infinite alternate; }
+@keyframes ing-float { from { transform: translate3d(0, 10px, 0) rotate(-9deg); } to { transform: translate3d(8px, -16px, 0) rotate(9deg); } }
+.dust { position: absolute; bottom: -12px; width: 6px; height: 6px; border-radius: 50%; background: #FFF3D6; opacity: 0; animation: ing-rise var(--time, 9s) linear infinite; }
+@keyframes ing-rise { 0% { transform: translate3d(0, 0, 0) scale(.6); opacity: 0; } 15% { opacity: .7; } 100% { transform: translate3d(30px, -420px, 0) scale(1.3); opacity: 0; } }
+.d1 { left: 6%; --time: 11s; } .d2 { left: 18%; --time: 8s; animation-delay: -3s; } .d3 { left: 31%; --time: 13s; animation-delay: -7s; } .d4 { left: 47%; --time: 9s; animation-delay: -1s; }
+.d5 { left: 58%; --time: 12s; animation-delay: -5s; } .d6 { left: 69%; --time: 8s; animation-delay: -6s; } .d7 { left: 81%; --time: 10s; animation-delay: -2s; } .d8 { left: 92%; --time: 14s; animation-delay: -9s; }
+
+/* Login panel: ingredients sit around the words, mostly to the right and in the gaps. */
+.auth-brand .ing-sack { right: 7%; top: 9%; --size: 104px; }
+.auth-brand .ing-wheat { right: 27%; top: 3%; --size: 70px; --time: 7s; animation-delay: -2s; }
+.auth-brand .ing-yeast { right: 5%; top: 38%; --size: 78px; --time: 9s; animation-delay: -4s; }
+.auth-brand .ing-egg { right: 22%; top: 24%; --size: 46px; --time: 6s; animation-delay: -1s; }
+.auth-brand .ing-bread { right: 8%; bottom: 12%; --size: 110px; --time: 10s; animation-delay: -3s; }
+.auth-brand .ing-whisk { right: 33%; bottom: 5%; --size: 72px; --time: 8s; animation-delay: -6s; }
+.auth-brand .ing-sugar { right: 3%; top: 60%; --size: 50px; --time: 7s; animation-delay: -5s; }
+.auth-brand .ing-cocoa { right: 16%; top: 52%; --size: 44px; --fade: .7; --time: 11s; animation-delay: -7s; }
+
+.welcome { background: linear-gradient(120deg, var(--navy), var(--navy-deep)); color: #fff; border-radius: 16px; padding: 1.5rem; margin-bottom: 1.25rem; }
+.welcome .page-head { margin: 0; } .welcome h1 { color: #fff; } .welcome p { color: #C9D6E8; }
+.welcome .ingredients { left: 52%; right: 0; opacity: .55; }
+.welcome .ing { --size: 44px; }
+.welcome .ing-sack { left: 4%; top: 12%; --size: 62px; }
+.welcome .ing-wheat { left: 18%; top: 48%; animation-delay: -2s; }
+.welcome .ing-yeast { left: 31%; top: 8%; animation-delay: -4s; }
+.welcome .ing-egg { left: 44%; top: 52%; animation-delay: -1s; }
+.welcome .ing-bread { left: 56%; top: 10%; --size: 58px; animation-delay: -3s; }
+.welcome .ing-whisk { left: 69%; top: 46%; animation-delay: -6s; }
+.welcome .ing-sugar { left: 81%; top: 10%; animation-delay: -5s; }
+.welcome .ing-cocoa { left: 91%; top: 48%; animation-delay: -7s; }
+
+@media (max-width: 767.98px) {
+  .auth-brand .ing { --size: 34px; --fade: .6; }
+  .auth-brand .ing-sack { right: 4%; top: 12%; } .auth-brand .ing-wheat { right: 17%; top: 45%; } .auth-brand .ing-yeast, .auth-brand .ing-bread, .auth-brand .ing-sugar, .auth-brand .ing-whisk, .auth-brand .ing-cocoa { display: none; }
+  .welcome .ingredients { left: 0; opacity: .18; }
+}
+@media print { .ingredients { display: none; } .welcome { background: none; color: inherit; padding: 0; } .welcome h1, .welcome p { color: inherit; } }
