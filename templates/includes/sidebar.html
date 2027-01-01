@@ -1,26 +1,26 @@
 {% with here=request.resolver_match.view_name path=request.path %}
 <nav class="side" aria-label="Sections">
-  <a href="{% url 'dashboard:home' %}"{% if here == 'dashboard:home' %} aria-current="page"{% endif %}><i class="bi bi-speedometer2" aria-hidden="true"></i>Overview</a>
+  <a href="{% url 'dashboard:home' %}"{% if here == 'dashboard:home' %} aria-current="page"{% endif %}><i class="bi bi-speedometer2" aria-hidden="true"></i><span>Dashboard</span></a>
   {% if user|may:"view_orders" or user|may:"view_customers" %}<p>Sales</p>{% endif %}
-  {% if user|may:"manage_orders" %}<a href="{% url 'dashboard:sale_add' %}"{% if here == 'dashboard:sale_add' %} aria-current="page"{% endif %}><i class="bi bi-plus-square" aria-hidden="true"></i>Record sale</a>{% endif %}
-  {% if user|may:"view_orders" %}<a href="{% url 'dashboard:orders' %}"{% if '/dashboard/sales/' in path and here != 'dashboard:sale_add' %} aria-current="page"{% endif %}><i class="bi bi-receipt" aria-hidden="true"></i>Sales book{% if counts.orders %}<b title="Drafts">{{ counts.orders }}</b>{% endif %}</a>
-  {% if user|may:"record_payments" %}<a href="{% url 'dashboard:payments' %}"{% if '/dashboard/receipts/' in path %} aria-current="page"{% endif %}><i class="bi bi-cash-coin" aria-hidden="true"></i>Receipts{% if counts.payments %}<b title="Awaiting verification">{{ counts.payments }}</b>{% endif %}</a>{% endif %}{% endif %}
-  {% if user|may:"view_customers" %}<a href="{% url 'dashboard:customers' %}"{% if '/dashboard/customers/' in path %} aria-current="page"{% endif %}><i class="bi bi-people" aria-hidden="true"></i>Customers</a>{% endif %}
+  {% if user|may:"manage_orders" %}<a href="{% url 'dashboard:sale_add' %}"{% if here == 'dashboard:sale_add' %} aria-current="page"{% endif %}><i class="bi bi-plus-square" aria-hidden="true"></i><span>Record sale</span></a>{% endif %}
+  {% if user|may:"view_orders" %}<a href="{% url 'dashboard:orders' %}"{% if '/dashboard/sales/' in path and here != 'dashboard:sale_add' %} aria-current="page"{% endif %}><i class="bi bi-receipt" aria-hidden="true"></i><span>Sales book</span>{% if counts.orders %}<b title="Drafts">{{ counts.orders }}</b>{% endif %}</a>
+  {% if user|may:"record_payments" %}<a href="{% url 'dashboard:payments' %}"{% if '/dashboard/receipts/' in path %} aria-current="page"{% endif %}><i class="bi bi-cash-coin" aria-hidden="true"></i><span>Receipts</span>{% if counts.payments %}<b title="Awaiting verification">{{ counts.payments }}</b>{% endif %}</a>{% endif %}{% endif %}
+  {% if user|may:"view_customers" %}<a href="{% url 'dashboard:customers' %}"{% if '/dashboard/customers/' in path %} aria-current="page"{% endif %}><i class="bi bi-people" aria-hidden="true"></i><span>Customers</span></a>{% endif %}
   {% if user|may:"manage_inventory" or user|may:"manage_expenses" %}<p>Purchases &amp; expenses</p>
-  <a href="{% url 'dashboard:purchases' %}"{% if '/purchases/' in path %} aria-current="page"{% endif %}><i class="bi bi-truck" aria-hidden="true"></i>Purchases</a>
-  <a href="{% url 'dashboard:suppliers' %}"{% if '/dashboard/suppliers/' in path %} aria-current="page"{% endif %}><i class="bi bi-building" aria-hidden="true"></i>Suppliers</a>{% endif %}
-  {% if user|may:"manage_expenses" %}<a href="{% url 'dashboard:expenses' %}"{% if '/dashboard/expenses/' in path %} aria-current="page"{% endif %}><i class="bi bi-wallet2" aria-hidden="true"></i>Expenses</a>{% endif %}
+  <a href="{% url 'dashboard:purchases' %}"{% if '/purchases/' in path %} aria-current="page"{% endif %}><i class="bi bi-truck" aria-hidden="true"></i><span>Purchases</span></a>
+  <a href="{% url 'dashboard:suppliers' %}"{% if '/dashboard/suppliers/' in path %} aria-current="page"{% endif %}><i class="bi bi-building" aria-hidden="true"></i><span>Suppliers</span></a>{% endif %}
+  {% if user|may:"manage_expenses" %}<a href="{% url 'dashboard:expenses' %}"{% if '/dashboard/expenses/' in path %} aria-current="page"{% endif %}><i class="bi bi-wallet2" aria-hidden="true"></i><span>Expenses</span></a>{% endif %}
   {% if user|may:"view_finance" %}<p>Accounts</p>
-  <a href="{% url 'reports:cash_book' %}"{% if here == 'reports:cash_book' %} aria-current="page"{% endif %}><i class="bi bi-journal-text" aria-hidden="true"></i>Cash book</a>
-  <a href="{% url 'reports:sales' %}"{% if '/reports/' in path and here != 'reports:cash_book' %} aria-current="page"{% endif %}><i class="bi bi-bar-chart" aria-hidden="true"></i>Reports</a>{% endif %}
+  <a href="{% url 'reports:cash_book' %}"{% if here == 'reports:cash_book' %} aria-current="page"{% endif %}><i class="bi bi-journal-text" aria-hidden="true"></i><span>Cash book</span></a>
+  <a href="{% url 'reports:sales' %}"{% if '/reports/' in path and here != 'reports:cash_book' %} aria-current="page"{% endif %}><i class="bi bi-bar-chart" aria-hidden="true"></i><span>Reports</span></a>{% endif %}
   {% if user|may:"manage_products" or user|may:"view_inventory" %}<p>Inventory</p>{% endif %}
-  {% if user|may:"manage_products" %}<a href="{% url 'dashboard:products' %}"{% if '/dashboard/items/' in path %} aria-current="page"{% endif %}><i class="bi bi-tags" aria-hidden="true"></i>Items &amp; prices</a>{% endif %}
-  {% if user|may:"view_inventory" %}<a href="{% url 'dashboard:stock' %}"{% if '/dashboard/stock/' in path and here != 'dashboard:movements' %} aria-current="page"{% endif %}><i class="bi bi-boxes" aria-hidden="true"></i>Stock on hand</a>
-  <a href="{% url 'dashboard:movements' %}"{% if here == 'dashboard:movements' %} aria-current="page"{% endif %}><i class="bi bi-arrow-left-right" aria-hidden="true"></i>Stock movements</a>{% endif %}
-  {% if user|may:"manage_products" %}<a href="{% url 'dashboard:categories' %}"{% if '/categories/' in path %} aria-current="page"{% endif %}><i class="bi bi-grid" aria-hidden="true"></i>Categories</a>
-  <a href="{% url 'dashboard:brands' %}"{% if '/brands/' in path %} aria-current="page"{% endif %}><i class="bi bi-award" aria-hidden="true"></i>Brands</a>{% endif %}
+  {% if user|may:"manage_products" %}<a href="{% url 'dashboard:products' %}"{% if '/dashboard/items/' in path %} aria-current="page"{% endif %}><i class="bi bi-tags" aria-hidden="true"></i><span>Items &amp; prices</span></a>{% endif %}
+  {% if user|may:"view_inventory" %}<a href="{% url 'dashboard:stock' %}"{% if '/dashboard/stock/' in path and here != 'dashboard:movements' %} aria-current="page"{% endif %}><i class="bi bi-boxes" aria-hidden="true"></i><span>Stock on hand</span></a>
+  <a href="{% url 'dashboard:movements' %}"{% if here == 'dashboard:movements' %} aria-current="page"{% endif %}><i class="bi bi-arrow-left-right" aria-hidden="true"></i><span>Stock movements</span></a>{% endif %}
+  {% if user|may:"manage_products" %}<a href="{% url 'dashboard:categories' %}"{% if '/categories/' in path %} aria-current="page"{% endif %}><i class="bi bi-grid" aria-hidden="true"></i><span>Categories</span></a>
+  <a href="{% url 'dashboard:brands' %}"{% if '/brands/' in path %} aria-current="page"{% endif %}><i class="bi bi-award" aria-hidden="true"></i><span>Brands</span></a>{% endif %}
   {% if user|may:"manage_staff" or user|may:"manage_settings" %}<p>Administration</p>{% endif %}
-  {% if user|may:"manage_staff" %}<a href="{% url 'dashboard:staff' %}"{% if '/dashboard/staff/' in path %} aria-current="page"{% endif %}><i class="bi bi-person-badge" aria-hidden="true"></i>Staff</a>
-  <a href="{% url 'dashboard:activity' %}"{% if '/activity/' in path %} aria-current="page"{% endif %}><i class="bi bi-clock-history" aria-hidden="true"></i>Audit trail</a>{% endif %}
-  {% if user|may:"manage_settings" %}<a href="{% url 'dashboard:settings' %}"{% if '/settings/' in path %} aria-current="page"{% endif %}><i class="bi bi-gear" aria-hidden="true"></i>Settings</a>{% endif %}
+  {% if user|may:"manage_staff" %}<a href="{% url 'dashboard:staff' %}"{% if '/dashboard/staff/' in path %} aria-current="page"{% endif %}><i class="bi bi-person-badge" aria-hidden="true"></i><span>Staff</span></a>
+  <a href="{% url 'dashboard:activity' %}"{% if '/activity/' in path %} aria-current="page"{% endif %}><i class="bi bi-clock-history" aria-hidden="true"></i><span>Audit trail</span></a>{% endif %}
+  {% if user|may:"manage_settings" %}<a href="{% url 'dashboard:settings' %}"{% if '/settings/' in path %} aria-current="page"{% endif %}><i class="bi bi-gear" aria-hidden="true"></i><span>Settings</span></a>{% endif %}
 </nav>{% endwith %}

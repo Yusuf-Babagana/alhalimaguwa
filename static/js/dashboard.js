@@ -7,9 +7,10 @@
 
   // Charts
   if (window.Chart) {
-    const NAVY = "#10243E", BLUE = "#1F4B7A", AMBER = "#E0A030", GRID = "#E8ECF1";
-    Chart.defaults.font.family = "Archivo, Arial, sans-serif";
-    Chart.defaults.color = "#5D6B7A";
+    const NAVY = "#172B4D", BLUE = "#2563EB", AMBER = "#E5A83B", GRID = "#E9EEF5";
+    const PARTS = ["#16A34A", "#E5A83B", "#2563EB", "#DC2626", "#64748B"];
+    Chart.defaults.font.family = "Inter, system-ui, Arial, sans-serif";
+    Chart.defaults.color = "#5B6B82";
     Chart.defaults.animation = false;
     const short = (value, symbol) => symbol + new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(value);
     const full = (value, symbol) => symbol + new Intl.NumberFormat("en").format(value);
@@ -18,13 +19,21 @@
       const money = { beginAtZero: true, border: { display: false }, grid: { color: GRID }, ticks: { maxTicksLimit: 5, callback: (v) => short(v, data.symbol) } };
       const names = { grid: { display: false }, ticks: { maxRotation: 0, autoSkipPadding: 16 } };
       if (sideways) names.ticks.callback = function (i) { const t = this.getLabelForValue(i); return t.length > 24 ? t.slice(0, 23) + "…" : t; };
+      if (type === "doughnut") {
+        new Chart(canvas, {
+          type: "doughnut",
+          data: { labels: data.labels, datasets: [{ data: data.values, backgroundColor: data.labels.map((l, i) => PARTS[i % PARTS.length]), borderWidth: 3, borderColor: "#fff" }] },
+          options: { maintainAspectRatio: false, cutout: "68%", plugins: { legend: { position: "bottom", labels: { usePointStyle: true, boxWidth: 8 } } } },
+        });
+        return;
+      }
       new Chart(canvas, {
         type: type === "line" ? "line" : "bar",
         data: { labels: data.labels, datasets: (data.series || [{ values: data.values }]).map((series, i) => ({
           label: series.name, data: series.values,
-          backgroundColor: type === "line" ? "rgba(31,75,122,.08)" : [BLUE, AMBER][i], borderColor: NAVY,
+          backgroundColor: type === "line" ? "rgba(37,99,235,.10)" : [BLUE, AMBER][i], borderColor: BLUE, tension: .3,
           borderWidth: type === "line" ? 2 : 0, fill: type === "line", pointRadius: 0, pointHitRadius: 16, pointHoverRadius: 5,
-          borderRadius: 3, maxBarThickness: 30,
+          borderRadius: 6, maxBarThickness: 30,
         })) },
         options: {
           maintainAspectRatio: false, indexAxis: sideways ? "y" : "x",

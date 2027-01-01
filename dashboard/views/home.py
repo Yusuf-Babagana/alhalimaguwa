@@ -1,16 +1,17 @@
 from datetime import timedelta
 
-from django.db.models import F, Sum
+from django.db.models import Count, F, Sum
 from django.shortcuts import render
 from django.urls import reverse
 from django.utils import timezone
 
 from accounts.permissions import staff_required
 from core.models import BusinessSettings
+from customers.models import CustomerProfile
 from orders.models import Order
 from products.models import Product, ProductVariant
 from reports import books
-from reports.queries import bucket_sales, inventory_value, outstanding_total, payable_total
+from reports.queries import bucket_sales, inventory_value, outstanding_total, payable_total, product_sales
 
 
 def _setup_steps(user):
@@ -20,7 +21,7 @@ def _setup_steps(user):
     business = BusinessSettings.load()
     settings_url = reverse("dashboard:settings")
     steps = [
-        ("Set your business name and address", business.name != "Alh. MOHD ALI ENTERPRISES" and business.address, settings_url),
+        ("Add your full business address", business.address not in ("", "Minna, Niger State"), settings_url),
         ("Add your phone number", business.phone, settings_url),
         ("Add your bank account for invoices", business.bank_ready, settings_url),
         ("Add your first item", Product.objects.exists(), reverse("dashboard:product_add")),
@@ -55,9 +56,30 @@ def home(request):
                         "series": [{"name": "Money in", "values": [float(i) for _, i, _ in months]},
                                    {"name": "Money out", "values": [float(o) for _, _, o in months]}]},
         )
+        # Compare with the same number of days of last month.
+        last_month_end = month - timedelta(days=1)
+        last_start = last_month_end.replace(day=1)
+        before = sales.filter(sale_date__range=(last_start, min(last_start + (today - month), last_month_end))
+                              ).aggregate(s=Sum("total"))["s"] or 0
+        context["sales_total"] = sales.aggregate(s=Sum("total"))["s"] or 0
+        context["sales_change"] = round((context["sales_month"] - before) / before * 100) if before else None
+        best = list(product_sales(today - timedelta(days=29), today)[:6])
+        if best:
+            context["chart_best"] = {"labels": [f'{r["product_name"]}, {r["pack_label"]}' for r in best],
+                                     "values": [float(r["revenue"]) for r in best], "symbol": symbol}
     if user.can("view_orders"):
-        context.update(recent=Order.objects.order_by("-created_at")[:7],
+        paid = dict(Order.objects.sales().order_by().values_list("payment_status").annotate(n=Count("id")))
+        if paid:
+            names = dict(Order._meta.get_field("payment_status").flatchoices)
+            order = ["paid", "partial", "pending", "unpaid"]
+            keys = sorted(paid, key=lambda k: order.index(k) if k in order else len(order))
+            context["chart_status"] = {"labels": [str(names.get(k, k)) for k in keys], "values": [paid[k] for k in keys]}
+        context.update(recent=Order.objects.order_by("-created_at")[:8], order_count=Order.objects.sales().count(),
                        drafts=Order.objects.filter(status="pending").count())
+    if user.can("view_customers"):
+        context["customer_count"] = CustomerProfile.objects.count()
+    if user.can("manage_products") or user.can("view_inventory"):
+        context["product_count"] = Product.objects.filter(is_active=True).count()
     if user.can("view_inventory"):
         low = ProductVariant.objects.filter(
             is_active=True, product__is_active=True, stock__lte=F("low_stock_level")

@@ -17,6 +17,31 @@
     }
   });
 
+  // Collapsible side menu, remembered on this device
+  const toggle = $("[data-side-toggle]");
+  if (toggle) {
+    const apply = (closed) => {
+      document.body.classList.toggle("nav-collapsed", closed);
+      toggle.setAttribute("aria-pressed", String(closed));
+      $$(".side a").forEach((link) => { if (closed) link.title = link.textContent.trim(); else link.removeAttribute("title"); });
+    };
+    let closed = false;
+    try { closed = localStorage.getItem("nav-collapsed") === "1"; } catch (error) { /* private browsing */ }
+    apply(closed);
+    toggle.addEventListener("click", () => {
+      closed = !closed;
+      document.body.classList.add("nav-animate");
+      apply(closed);
+      try { localStorage.setItem("nav-collapsed", closed ? "1" : "0"); } catch (error) { /* private browsing */ }
+    });
+  }
+
+  // Success messages leave by themselves; warnings and errors stay until closed
+  $$(".app .notice-success").forEach((notice) => setTimeout(() => {
+    notice.classList.add("is-leaving");
+    setTimeout(() => notice.remove(), 300);
+  }, 6000));
+
   // Tidy search addresses, and stop double clicks
   $$("form[data-tidy]").forEach((form) => form.addEventListener("submit", () => {
     $$("input, select", form).forEach((el) => { if (!el.value) el.disabled = true; });
@@ -25,11 +50,12 @@
     if (event.defaultPrevented) return;
     if (form.dataset.sent) { event.preventDefault(); return; }
     form.dataset.sent = "1";
+    if (event.submitter) event.submitter.classList.add("is-busy");
     setTimeout(() => $$("button", form).forEach((b) => { if (!b.type || b.type === "submit") b.disabled = true; }));
   }));
   window.addEventListener("pageshow", (event) => {
     if (!event.persisted) return;
-    $$("form[data-once]").forEach((form) => { delete form.dataset.sent; $$("button", form).forEach((b) => { b.disabled = false; }); });
+    $$("form[data-once]").forEach((form) => { delete form.dataset.sent; $$("button", form).forEach((b) => { b.disabled = false; b.classList.remove("is-busy"); }); });
     $$("form[data-tidy] :disabled").forEach((el) => { el.disabled = false; });
   });
 
